@@ -1,0 +1,21 @@
+// reset submit match timer_zero _ idle play opened win lose _ timer_en load_timer clear_dial new_target penalty _ locks
+1000_10000_00000_xx   // reset
+0100_10000_01110_00   // IDLE: press starts game (load timer, clear dial, new target)
+0100_01000_10001_00   // PLAY: wrong guess -> penalty
+0110_01000_10000_00   // PLAY: correct guess #1
+0000_00100_00000_01   // OPENED: pausing
+0000_00100_00010_01   // OPENED: pause done -> new target
+0110_01000_10000_01   // PLAY: correct guess #2
+0000_00100_00000_10   // OPENED: pausing
+0000_00100_00010_10   // OPENED: pause done -> new target
+0110_01000_10000_10   // PLAY: correct guess #3
+0100_00010_00000_11   // WIN (locks = 3): press -> IDLE
+0100_10000_01110_11   // IDLE: press starts game
+0001_01000_10000_00   // PLAY: timer reaches 0
+0100_00001_00000_00   // LOSE: press -> IDLE
+0100_10000_01110_00   // IDLE: press starts game
+0111_01000_10000_00   // PLAY: tie, correct guess as timer reaches 0 (no penalty, no lock)
+0100_00001_00000_00   // LOSE: press -> IDLE
+0100_10000_01110_00   // IDLE: press starts game
+1000_01000_10000_00   // PLAY: btnU reset
+0000_10000_00000_00   // IDLE after reset
